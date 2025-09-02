@@ -1,0 +1,16 @@
+﻿{
+  "mcpServers": {
+    "todo": {
+      "command": "npx",
+      "args": ["-y", "@guilhon/mcp-server-todo@latest"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "browsertools": {
+      "command": "npx",
+      "args": ["-y", "@agentdeskai/browser-tools-mcp@latest"]
+    }
+  }
+}

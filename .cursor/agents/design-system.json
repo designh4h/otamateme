@@ -1,0 +1,21 @@
+﻿{
+  "name": "Design System Agent",
+  "trigger": "file_change",
+  "conditions": {
+    "file_patterns": ["**/*.css", "**/*.scss", "**/*.jsx", "**/*.vue", "**/*.tsx"]
+  },
+  "actions": [
+    {
+      "type": "validate_design_tokens",
+      "prompt": "Проверить соответствие цветов, шрифтов и отступов дизайн-системе"
+    },
+    {
+      "type": "suggest_component_reuse",
+      "prompt": "Найти повторяющиеся паттерны UI и предложить создание переиспользуемых компонентов"
+    },
+    {
+      "type": "update_style_guide",
+      "prompt": "Обновить руководство по стилям при добавлении новых компонентов"
+    }
+  ]
+}

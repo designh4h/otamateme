@@ -1,0 +1,22 @@
+﻿{
+  "name": "Documentation Agent",
+  "trigger": "file_change",
+  "conditions": {
+    "file_patterns": ["**/*.js", "**/*.ts", "**/*.jsx", "**/*.tsx", "**/*.vue", "**/*.py"],
+    "exclude_patterns": ["node_modules/**", "dist/**"]
+  },
+  "actions": [
+    {
+      "type": "update_readme",
+      "prompt": "Обновить README.md с описанием новых функций и API"
+    },
+    {
+      "type": "generate_jsdoc",
+      "prompt": "Добавить JSDoc комментарии для новых функций"
+    },
+    {
+      "type": "update_api_docs",
+      "prompt": "Обновить API документацию в docs/api.md"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿{
+  "name": "Changelog Agent",
+  "trigger": "git_commit",
+  "actions": [
+    {
+      "type": "update_changelog",
+      "prompt": "Проанализировать последние изменения и обновить CHANGELOG.md в формате Keep a Changelog",
+      "template": "## [Unreleased]\n### Added\n- {new_features}\n### Changed\n- {modifications}\n### Fixed\n- {bug_fixes}"
+    }
+  ]
+}
