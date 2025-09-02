@@ -1,0 +1,26 @@
+{
+  "name": "N8N Workflow Agent",
+  "trigger": "file_change",
+  "conditions": {
+    "file_patterns": ["n8n_data/**/*.json", "**/*workflow*.json", "**/n8n/**"],
+    "exclude_patterns": ["node_modules/**", "n8n_data/database.sqlite", "n8n_data/*.log"]
+  },
+  "actions": [
+    {
+      "type": "validate_workflow",
+      "prompt": "Проверить n8n workflow для AdQuality Pro на корректность: правильная конфигурация nodes для scraping листингов, валидация входных данных, обработка ошибок при парсинге веб-страниц",
+      "focus_areas": ["workflow_structure", "error_handling", "data_validation", "scraping_logic"]
+    },
+    {
+      "type": "optimize_workflow",
+      "prompt": "Оптимизировать n8n workflow для обработки листингов: добавить rate limiting для предотвращения блокировки, кэширование результатов, параллельная обработка multiple URLs",
+      "optimization_areas": ["rate_limiting", "caching", "parallel_processing", "error_recovery"]
+    },
+    {
+      "type": "document_workflow",
+      "prompt": "Документировать n8n workflow в docs/api.md: описание каждого node, входные/выходные данные, примеры использования для анализа качества листингов Airbnb/Vrbo",
+      "target_file": "docs/api.md",
+      "include_diagrams": true
+    }
+  ]
+}

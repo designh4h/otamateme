@@ -1,0 +1,27 @@
+{
+  "name": "Testing Agent",
+  "trigger": "file_change",
+  "conditions": {
+    "file_patterns": ["app/src/**/*.vue", "app/src/**/*.ts", "src/**/*.vue", "src/**/*.ts"],
+    "exclude_patterns": ["node_modules/**", "dist/**", "**/*.test.ts", "**/*.spec.ts"]
+  },
+  "actions": [
+    {
+      "type": "suggest_unit_tests",
+      "prompt": "Предложить unit тесты для новых Vue компонентов AdQuality Pro, особенно для логики аутентификации, CRUD операций с проектами, и интеграций с Supabase. Использовать Vitest + Vue Test Utils.",
+      "test_framework": "vitest",
+      "focus_areas": ["vue_components", "supabase_integration", "authentication_logic", "form_validation"]
+    },
+    {
+      "type": "validate_error_handling",
+      "prompt": "Проверить обработку ошибок в async функциях Vue компонентов, особенно в Supabase запросах. Убедиться что все ошибки правильно обрабатываются и отображаются пользователю",
+      "focus_areas": ["async_functions", "supabase_errors", "user_feedback", "loading_states"]
+    },
+    {
+      "type": "integration_test_suggestions",
+      "prompt": "Предложить интеграционные тесты для критических user flows: регистрация/вход, создание проекта, добавление клиента. Использовать Playwright для E2E тестов",
+      "test_framework": "playwright",
+      "critical_flows": ["authentication", "project_creation", "client_management"]
+    }
+  ]
+}

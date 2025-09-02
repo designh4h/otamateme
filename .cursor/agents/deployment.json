@@ -1,0 +1,28 @@
+{
+  "name": "Deployment Agent", 
+  "trigger": "git_push",
+  "conditions": {
+    "branches": ["main", "develop"]
+  },
+  "actions": [
+    {
+      "type": "validate_build",
+      "prompt": "Проверить что Vue 3 приложение AdQuality Pro успешно собирается: запустить 'npm run build' и проверить отсутствие TypeScript ошибок, правильную конфигурацию Vite и Tailwind CSS",
+      "commands": ["npm run build", "vue-tsc --noEmit"]
+    },
+    {
+      "type": "check_dependencies",
+      "prompt": "Проверить безопасность зависимостей и их актуальность: npm audit для поиска уязвимостей, проверка совместимости версий Vue 3, Supabase, Tailwind CSS v4",
+      "commands": ["npm audit", "npm outdated"]
+    },
+    {
+      "type": "validate_env_config",
+      "prompt": "Проверить наличие всех необходимых переменных окружения для продакшена: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, и другие конфигурации для AdQuality Pro",
+      "required_env": ["VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY"]
+    },
+    {
+      "type": "deployment_checklist",
+      "prompt": "Создать чеклист для деплоя AdQuality Pro: проверка Supabase миграций, конфигурация домена, настройка n8n в продакшене, SSL сертификаты"
+    }
+  ]
+}

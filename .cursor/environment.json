@@ -1,0 +1,21 @@
+{
+  "agentCanUpdateSnapshot": true,
+  "project": {
+    "name": "AdQuality Pro",
+    "type": "micro-saas",
+    "tech_stack": ["Vue 3", "TypeScript", "Tailwind CSS v4", "Supabase", "n8n"],
+    "focus_areas": ["listing_quality_analysis", "automation", "client_reporting"]
+  },
+  "agents": {
+    "changelog": "Автоматическое обновление истории изменений",
+    "documentation": "Синхронизация документации с кодом",
+    "design-system": "Поддержка консистентности UI",
+    "code-quality": "Контроль качества и безопасности кода",
+    "testing": "Предложения по тестированию", 
+    "deployment": "Валидация готовности к деплою",
+    "n8n-workflow": "Мониторинг и оптимизация автоматизации"
+  },
+  "auto_update_docs": true,
+  "maintain_changelog": true,
+  "validate_design_system": true
+}
