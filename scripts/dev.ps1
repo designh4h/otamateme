@@ -1,0 +1,3 @@
+﻿Write-Host 'Starting Supabase...' -ForegroundColor Cyan; supabase start | Out-Null; Write-Host 'Starting n8n (Docker Compose)...' -ForegroundColor Cyan; docker compose up -d n8n | Out-Null; Write-Host 'Starting BrowserTools bridge...' -ForegroundColor Cyan; Start-Process -WindowStyle Minimized powershell -ArgumentList 'npx -y @agentdeskai/browser-tools-server' | Out-Null; Write-Host 'Starting BrowserTools MCP...' -ForegroundColor Cyan; Start-Process -WindowStyle Minimized powershell -ArgumentList 'npx -y @agentdeskai/browser-tools-mcp' | Out-Null; Write-Host 'Starting web dev server...' -ForegroundColor Cyan; Push-Location app; if (-not (Test-Path node_modules)) { npm install }; npm run dev; Pop-Location
+
+
