@@ -1,0 +1,30 @@
+{
+  "name": "Code Quality Agent",
+  "trigger": "file_change",
+  "conditions": {
+    "file_patterns": ["app/src/**/*.ts", "app/src/**/*.vue", "src/**/*.ts", "src/**/*.vue"],
+    "exclude_patterns": ["node_modules/**", "dist/**", "build/**", "**/*.d.ts"]
+  },
+  "actions": [
+    {
+      "type": "validate_typescript",
+      "prompt": "Проверить TypeScript код на соответствие best practices: правильные типы для Supabase интеграций, ref() типизация в Vue компонентах, обработка ошибок в async функциях",
+      "standards": {
+        "typescript": "strict mode",
+        "vue_composition_api": "ref() with proper typing",
+        "error_handling": "try-catch with typed errors",
+        "supabase_types": "properly typed database queries"
+      }
+    },
+    {
+      "type": "security_review",
+      "prompt": "Проверить безопасность: валидация пользовательского ввода, защита от XSS в Vue шаблонах, правильное использование Supabase RLS, безопасное хранение секретов",
+      "focus_areas": ["input_validation", "xss_prevention", "supabase_rls", "env_variables"]
+    },
+    {
+      "type": "performance_review",
+      "prompt": "Оптимизация производительности: ленивая загрузка Vue компонентов, эффективные Supabase запросы, правильное использование reactivity в Vue 3",
+      "focus_areas": ["vue_reactivity", "supabase_queries", "lazy_loading", "bundle_size"]
+    }
+  ]
+}

@@ -1,21 +1,29 @@
-﻿{
+{
   "name": "Design System Agent",
   "trigger": "file_change",
   "conditions": {
-    "file_patterns": ["**/*.css", "**/*.scss", "**/*.jsx", "**/*.vue", "**/*.tsx"]
+    "file_patterns": ["app/src/**/*.vue", "app/src/**/*.css", "app/src/**/*.scss", "src/**/*.vue"],
+    "exclude_patterns": ["node_modules/**", "dist/**", "build/**"]
   },
   "actions": [
     {
       "type": "validate_design_tokens",
-      "prompt": "Проверить соответствие цветов, шрифтов и отступов дизайн-системе"
+      "prompt": "Проверить соответствие AdQuality Pro дизайн-системе: использование цветов slate-900/blue-600/slate-50, правильные отступы (p-4, p-6, px-3 py-2), скругления (rounded-md, rounded-xl), и консистентность с существующими компонентами в Login.vue и Projects.vue",
+      "target_file": "docs/design-system.md",
+      "validation_rules": {
+        "colors": ["slate-900", "blue-600", "slate-50", "white", "red-600", "slate-500"],
+        "spacing": ["p-4", "p-6", "px-3", "py-2", "mt-4", "mt-6"],
+        "borders": ["rounded-md", "rounded-xl"],
+        "shadows": ["shadow", "shadow-xl"]
+      }
     },
     {
       "type": "suggest_component_reuse",
-      "prompt": "Найти повторяющиеся паттерны UI и предложить создание переиспользуемых компонентов"
+      "prompt": "Найти дублирующиеся UI паттерны в Vue компонентах (кнопки, инпуты, карточки, модалки) и предложить создание переиспользуемых shadcn компонентов для AdQuality Pro. Сосредоточиться на формах, кнопках и layout компонентах."
     },
     {
       "type": "update_style_guide",
-      "prompt": "Обновить руководство по стилям при добавлении новых компонентов"
+      "prompt": "Обновить docs/design-system.md при добавлении новых UI компонентов, включая примеры кода и правила использования в контексте AdQuality Pro"
     }
   ]
 }

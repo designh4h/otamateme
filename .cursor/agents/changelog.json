@@ -1,11 +1,17 @@
-﻿{
+{
   "name": "Changelog Agent",
   "trigger": "git_commit",
   "actions": [
     {
       "type": "update_changelog",
-      "prompt": "Проанализировать последние изменения и обновить CHANGELOG.md в формате Keep a Changelog",
-      "template": "## [Unreleased]\n### Added\n- {new_features}\n### Changed\n- {modifications}\n### Fixed\n- {bug_fixes}"
+      "prompt": "Проанализировать git diff последних изменений в AdQuality Pro и обновить docs/changelog.md в формате Keep a Changelog. Сосредоточиться на изменениях в функциональности, новых компонентах Vue, API эндпоинтах Supabase, n8n workflow и UI компонентах. Использовать семантические commit сообщения для категоризации.",
+      "template": "## [Unreleased]\n### Added\n- {new_features}\n- {new_components}\n- {new_api_endpoints}\n### Changed\n- {ui_improvements}\n- {refactoring_changes}\n- {dependency_updates}\n### Fixed\n- {bug_fixes}\n- {security_fixes}\n- {performance_improvements}",
+      "target_file": "docs/changelog.md",
+      "context": {
+        "project_name": "AdQuality Pro",
+        "tech_stack": "Vue 3, TypeScript, Tailwind CSS v4, Supabase, n8n",
+        "focus_areas": ["authentication", "project_management", "listing_processing", "report_generation"]
+      }
     }
   ]
 }
